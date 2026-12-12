@@ -1,0 +1,87 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-kinoko-v1",
+  "ontologyApiName": "cloudItonamiKinoko",
+  "ontologySha256": "693709eb2fabf450a43bf45f6902ac2448f7f42bf65a62428eac3228c638d716",
+  "ontologyMetadataSha256": "78d6257682820342d8b8a67bee4aeeaeff5e63a689425ab3fd037d5bb9f213cf",
+  "sdkTreeSha256": "7cee716b119cec2b0dc010a25c6488498723c9eb7fcecc58d096034e024b0428",
+  "sdkSha256": "f7002c1f787da540c700b6d0675cf1ceb13c12b3d4a51bb2b9339f68379aaf77",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2439d1c3987563a888e545fd31133aa07d3c927639a02af3930e18ac5775d359"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1e7f8f534f424c35bc6f46aa58db6a231150f190abbdfd46e0a03bf68a37aac0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7ada16aaae15f3d5f6fdcfb1268375fea77041aab091a308285b1910c780f430"
+    },
+    {
+      "path": "sdk/ontology/actions/formPonfBlock.ts",
+      "sha256": "152f8af4b7e2e2c0288241f5db9306109512c3abc163d84cadd7a2c98e663329"
+    },
+    {
+      "path": "sdk/ontology/actions/recordChainVerification.ts",
+      "sha256": "f05857f4b0c7ffa5d845f1cd43121e06070f1b5e93110f5f1d17eecd5e0bcb73"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFlow.ts",
+      "sha256": "6fc39fc8981ad677b4e18f875b5db811739479f48e076160a86774d49e26c3c2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordThresholdCheck.ts",
+      "sha256": "6b10cd0e0d752f30cb9be59cbb284755edb4f4959519ca52a0f202a6cce5f279"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyKinokoCharterGate.ts",
+      "sha256": "0bbe5116e67fc1781454c7346a9543782af04ac46b152df9b7670211878f04a0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "c8654e55e81481a939679e14def747e6dfefb7c3903158554cecc0794e94f6f1"
+    },
+    {
+      "path": "sdk/ontology/interfaces/KinokoGovernedArtifact.ts",
+      "sha256": "6724e787609464c8fe6d21b01e05a1d05520ac6bcd01d4b336eef43ee8ae9a54"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "67548ea1101b695b623c3af8fc4c17f56f22be2cd23d20f4dd40344a18acaaca"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainVerification.ts",
+      "sha256": "cdbf291eb6e38bffff6aa13b61e5460a59b0f44802d9f0c501423c6c2b38a1f1"
+    },
+    {
+      "path": "sdk/ontology/objects/FlowThresholdCheck.ts",
+      "sha256": "14dfa8087d0ba2556eff1ff6bd232eb93197d5db633693e21549c6027db1c74c"
+    },
+    {
+      "path": "sdk/ontology/objects/KinokoCharterGate.ts",
+      "sha256": "bc121a1220c297593b2f8eae7099bc190d51a0400f9a76e891085f005db153f6"
+    },
+    {
+      "path": "sdk/ontology/objects/KinokoGateReceipt.ts",
+      "sha256": "fa38453d8da88a16e68c69a6911ddb7c1bc4af0a1835ddbf1b3bd3bcac8efe0b"
+    },
+    {
+      "path": "sdk/ontology/objects/NutrientFlow.ts",
+      "sha256": "c05383e348b47fced07222692233cfa8d5bee6285f3a848e3984a45b76a6a783"
+    },
+    {
+      "path": "sdk/ontology/objects/PonfBlock.ts",
+      "sha256": "4afb086468c2217a13a9167fd5883a37b47dd2e065aae97bc588c7ef5795a69f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

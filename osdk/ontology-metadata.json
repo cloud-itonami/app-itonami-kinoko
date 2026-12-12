@@ -1,0 +1,2478 @@
+{
+  "actionTypes": {
+    "form-ponf-block": {
+      "apiName": "form-ponf-block",
+      "description": "",
+      "displayName": "Form PoNF Block",
+      "operations": [
+        {
+          "objectTypeApiName": "PonfBlock",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "blockId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockId",
+          "required": true,
+          "typeClasses": []
+        },
+        "blockRkey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockRkey",
+          "required": true,
+          "typeClasses": []
+        },
+        "blockUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flowCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FlowCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "flowIdsJson": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlowIdsJson",
+          "required": true,
+          "typeClasses": []
+        },
+        "formedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FormedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Hash",
+          "required": true,
+          "typeClasses": []
+        },
+        "height": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Height",
+          "required": true,
+          "typeClasses": []
+        },
+        "prevHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrevHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "threshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Threshold",
+          "required": true,
+          "typeClasses": []
+        },
+        "total": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Total",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.form-ponf-block",
+      "status": "ACTIVE"
+    },
+    "record-chain-verification": {
+      "apiName": "record-chain-verification",
+      "description": "",
+      "displayName": "Record Chain Verification",
+      "operations": [
+        {
+          "objectTypeApiName": "ChainVerification",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "brokenAtHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BrokenAtHeight",
+          "required": true,
+          "typeClasses": []
+        },
+        "chainLength": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ChainLength",
+          "required": true,
+          "typeClasses": []
+        },
+        "chainOk": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ChainOk",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainParityVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DomainParityVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "executionPlane": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionPlane",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "21mbp-node24",
+                    "value": "21mbp-node24"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "headBlockId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HeadBlockId",
+          "required": true,
+          "typeClasses": []
+        },
+        "headHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HeadHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-chain-verification",
+      "status": "ACTIVE"
+    },
+    "record-flow": {
+      "apiName": "record-flow",
+      "description": "",
+      "displayName": "Record Flow",
+      "operations": [
+        {
+          "objectTypeApiName": "NutrientFlow",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "amount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Amount",
+          "required": true,
+          "typeClasses": []
+        },
+        "blockId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockId",
+          "required": true,
+          "typeClasses": []
+        },
+        "contributor": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Contributor",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flowId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlowId",
+          "required": true,
+          "typeClasses": []
+        },
+        "flowRkey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlowRkey",
+          "required": true,
+          "typeClasses": []
+        },
+        "flowStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlowStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "pending",
+                    "value": "pending"
+                  },
+                  {
+                    "displayName": "sealed",
+                    "value": "sealed"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flowUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlowUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "localOnlyStorageKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LocalOnlyStorageKey",
+          "required": true,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-flow",
+      "status": "ACTIVE"
+    },
+    "record-threshold-check": {
+      "apiName": "record-threshold-check",
+      "description": "",
+      "displayName": "Record Threshold Check",
+      "operations": [
+        {
+          "objectTypeApiName": "FlowThresholdCheck",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "blockId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockId",
+          "required": true,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
+          "required": true,
+          "typeClasses": []
+        },
+        "checkedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CheckedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "pendingCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PendingCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "pendingTotal": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PendingTotal",
+          "required": true,
+          "typeClasses": []
+        },
+        "reached": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Reached",
+          "required": true,
+          "typeClasses": []
+        },
+        "threshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Threshold",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-threshold-check",
+      "status": "ACTIVE"
+    },
+    "verify-kinoko-charter-gate": {
+      "apiName": "verify-kinoko-charter-gate",
+      "description": "",
+      "displayName": "Verify Kinoko Charter Gate",
+      "operations": [
+        {
+          "objectTypeApiName": "KinokoCharterGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "adrReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdrReference",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "executionPlane": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionPlane",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "21mbp-node24",
+                    "value": "21mbp-node24"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "failureReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FailureReason",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateCode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "KN1",
+                    "value": "KN1"
+                  },
+                  {
+                    "displayName": "KN2",
+                    "value": "KN2"
+                  },
+                  {
+                    "displayName": "KN3",
+                    "value": "KN3"
+                  },
+                  {
+                    "displayName": "KN4",
+                    "value": "KN4"
+                  },
+                  {
+                    "displayName": "KN5",
+                    "value": "KN5"
+                  },
+                  {
+                    "displayName": "KN6",
+                    "value": "KN6"
+                  },
+                  {
+                    "displayName": "KN7",
+                    "value": "KN7"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "invariantSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InvariantSummary",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verdict": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Verdict",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "verificationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-kinoko-charter-gate",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "KinokoGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance status.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "KinokoGovernedArtifact",
+      "description": "Common interface for cloud-itonami/app-itonami-kinoko (Kinoko PoNF) consensus objects governed under charter gates KN1-KN7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
+      "displayName": "Kinoko Governed Artifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance status.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.KinokoGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.KinokoGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "ChainVerification": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "KinokoGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "headBlock",
+          "cardinality": "ONE",
+          "displayName": "Head Block",
+          "foreignKeyPropertyApiName": "headBlockId",
+          "linkTypeRid": "ri.PonfBlock.head-block-to-verifications.ChainVerification",
+          "objectTypeApiName": "PonfBlock",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "charterGates",
+          "cardinality": "MANY",
+          "displayName": "Charter Gate",
+          "linkTypeRid": "ri.ChainVerification.verification-to-charter-gates.KinokoCharterGate",
+          "objectTypeApiName": "KinokoCharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ChainVerification",
+        "datasources": [],
+        "description": "Height-ordered SHA-256 hash-chain verification snapshot against PonfBlock records and src/domain/index.ts parity.",
+        "displayName": "Chain Verification",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "verificationId",
+        "properties": {
+          "brokenAtHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BrokenAtHeight",
+            "rid": "ri.ChainVerification.brokenAtHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainLength": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChainLength",
+            "rid": "ri.ChainVerification.chainLength",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainOk": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ChainOk",
+            "rid": "ri.ChainVerification.chainOk",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ChainVerification.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainParityVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DomainParityVerified",
+            "rid": "ri.ChainVerification.domainParityVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ChainVerification.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ChainVerification.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionPlane": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionPlane",
+            "rid": "ri.ChainVerification.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ChainVerification.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "headBlockId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HeadBlockId",
+            "rid": "ri.ChainVerification.headBlockId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "headHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HeadHash",
+            "rid": "ri.ChainVerification.headHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ChainVerification.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationId",
+            "rid": "ri.ChainVerification.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.ChainVerification.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ChainVerification",
+        "status": "ACTIVE",
+        "titleProperty": "verificationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FlowThresholdCheck": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "KinokoGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "ponfBlock",
+          "cardinality": "ONE",
+          "displayName": "PoNF Block",
+          "foreignKeyPropertyApiName": "blockId",
+          "linkTypeRid": "ri.PonfBlock.block-to-threshold-checks.FlowThresholdCheck",
+          "objectTypeApiName": "PonfBlock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FlowThresholdCheck",
+        "datasources": [],
+        "description": "Deterministic PoNF pending-flow threshold check evaluating whether pending NutrientFlow contributions meet or exceed threshold.",
+        "displayName": "Flow Threshold Check",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "checkId",
+        "properties": {
+          "blockId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockId",
+            "rid": "ri.FlowThresholdCheck.blockId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckId",
+            "rid": "ri.FlowThresholdCheck.checkId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CheckedAt",
+            "rid": "ri.FlowThresholdCheck.checkedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FlowThresholdCheck.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FlowThresholdCheck.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FlowThresholdCheck.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FlowThresholdCheck.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pendingCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PendingCount",
+            "rid": "ri.FlowThresholdCheck.pendingCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pendingTotal": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PendingTotal",
+            "rid": "ri.FlowThresholdCheck.pendingTotal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reached": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Reached",
+            "rid": "ri.FlowThresholdCheck.reached",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "threshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Threshold",
+            "rid": "ri.FlowThresholdCheck.threshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FlowThresholdCheck.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FlowThresholdCheck",
+        "status": "ACTIVE",
+        "titleProperty": "checkId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "KinokoCharterGate": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "KinokoGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "chainVerification",
+          "cardinality": "ONE",
+          "displayName": "Chain Verification",
+          "foreignKeyPropertyApiName": "verificationId",
+          "linkTypeRid": "ri.ChainVerification.verification-to-charter-gates.KinokoCharterGate",
+          "objectTypeApiName": "ChainVerification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gateReceipts",
+          "cardinality": "MANY",
+          "displayName": "Gate Receipt",
+          "linkTypeRid": "ri.KinokoCharterGate.charter-gate-to-gate-receipts.KinokoGateReceipt",
+          "objectTypeApiName": "KinokoGateReceipt",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "KinokoCharterGate",
+        "datasources": [],
+        "description": "Fail-closed Kinoko charter gate (KN1-KN7) enforcing flow validation, causal PoNF block hash-chain ordering, integer/bounded invariants, deterministic domain parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and control-plane hygiene.",
+        "displayName": "Kinoko Charter Gate",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "gateId",
+        "properties": {
+          "adrReference": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdrReference",
+            "rid": "ri.KinokoCharterGate.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.KinokoCharterGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.KinokoCharterGate.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.KinokoCharterGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionPlane": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionPlane",
+            "rid": "ri.KinokoCharterGate.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "failureReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FailureReason",
+            "rid": "ri.KinokoCharterGate.failureReason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateCode",
+            "rid": "ri.KinokoCharterGate.gateCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.KinokoCharterGate.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateTitle",
+            "rid": "ri.KinokoCharterGate.gateTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.KinokoCharterGate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "invariantSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InvariantSummary",
+            "rid": "ri.KinokoCharterGate.invariantSummary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.KinokoCharterGate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verdict",
+            "rid": "ri.KinokoCharterGate.verdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationId",
+            "rid": "ri.KinokoCharterGate.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.KinokoCharterGate",
+        "status": "ACTIVE",
+        "titleProperty": "gateCode"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "KinokoGateReceipt": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "KinokoGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "charterGate",
+          "cardinality": "ONE",
+          "displayName": "Charter Gate",
+          "foreignKeyPropertyApiName": "gateId",
+          "linkTypeRid": "ri.KinokoCharterGate.charter-gate-to-gate-receipts.KinokoGateReceipt",
+          "objectTypeApiName": "KinokoCharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "KinokoGateReceipt",
+        "datasources": [],
+        "description": "Verifiable admission and execution receipt for a Kinoko charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+        "displayName": "Kinoko Gate Receipt",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "receiptId",
+        "properties": {
+          "actor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Actor",
+            "rid": "ri.KinokoGateReceipt.actor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dryRunDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DryRunDigest",
+            "rid": "ri.KinokoGateReceipt.dryRunDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.KinokoGateReceipt.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.KinokoGateReceipt.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionPlane": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionPlane",
+            "rid": "ri.KinokoGateReceipt.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateCode",
+            "rid": "ri.KinokoGateReceipt.gateCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.KinokoGateReceipt.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.KinokoGateReceipt.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptId",
+            "rid": "ri.KinokoGateReceipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.KinokoGateReceipt.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetId",
+            "rid": "ri.KinokoGateReceipt.targetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.KinokoGateReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verdict",
+            "rid": "ri.KinokoGateReceipt.verdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.KinokoGateReceipt",
+        "status": "ACTIVE",
+        "titleProperty": "gateCode"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "NutrientFlow": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "KinokoGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "ponfBlock",
+          "cardinality": "ONE",
+          "displayName": "PoNF Block",
+          "foreignKeyPropertyApiName": "blockId",
+          "linkTypeRid": "ri.PonfBlock.block-to-flows.NutrientFlow",
+          "objectTypeApiName": "PonfBlock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "NutrientFlow",
+        "datasources": [],
+        "description": "PoNF nutrient-flow contribution (cloud.itonami.apps.kinoko.flow) transitioning from pending to sealed once included in a PonfBlock.",
+        "displayName": "Nutrient Flow",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "flowId",
+        "properties": {
+          "amount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Amount",
+            "rid": "ri.NutrientFlow.amount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "blockId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockId",
+            "rid": "ri.NutrientFlow.blockId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contributor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Contributor",
+            "rid": "ri.NutrientFlow.contributor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.NutrientFlow.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.NutrientFlow.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.NutrientFlow.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlowId",
+            "rid": "ri.NutrientFlow.flowId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowRkey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlowRkey",
+            "rid": "ri.NutrientFlow.flowRkey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlowStatus",
+            "rid": "ri.NutrientFlow.flowStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlowUri",
+            "rid": "ri.NutrientFlow.flowUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.NutrientFlow.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "localOnlyStorageKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LocalOnlyStorageKey",
+            "rid": "ri.NutrientFlow.localOnlyStorageKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.NutrientFlow.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.NutrientFlow.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.NutrientFlow",
+        "status": "ACTIVE",
+        "titleProperty": "flowId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PonfBlock": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "KinokoGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "flows",
+          "cardinality": "MANY",
+          "displayName": "Nutrient Flow",
+          "linkTypeRid": "ri.PonfBlock.block-to-flows.NutrientFlow",
+          "objectTypeApiName": "NutrientFlow",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "thresholdChecks",
+          "cardinality": "MANY",
+          "displayName": "Flow Threshold Check",
+          "linkTypeRid": "ri.PonfBlock.block-to-threshold-checks.FlowThresholdCheck",
+          "objectTypeApiName": "FlowThresholdCheck",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "chainVerifications",
+          "cardinality": "MANY",
+          "displayName": "Chain Verification",
+          "linkTypeRid": "ri.PonfBlock.head-block-to-verifications.ChainVerification",
+          "objectTypeApiName": "ChainVerification",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PonfBlock",
+        "datasources": [],
+        "description": "Fruiting-body PoNF block (cloud.itonami.apps.kinoko.block) sealing all pending flows into a local SHA-256 hash chain.",
+        "displayName": "PoNF Block",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "blockId",
+        "properties": {
+          "blockId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockId",
+            "rid": "ri.PonfBlock.blockId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "blockRkey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockRkey",
+            "rid": "ri.PonfBlock.blockRkey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "blockUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockUri",
+            "rid": "ri.PonfBlock.blockUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PonfBlock.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PonfBlock.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PonfBlock.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FlowCount",
+            "rid": "ri.PonfBlock.flowCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowIdsJson": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlowIdsJson",
+            "rid": "ri.PonfBlock.flowIdsJson",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "formedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FormedAt",
+            "rid": "ri.PonfBlock.formedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PonfBlock.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Hash",
+            "rid": "ri.PonfBlock.hash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "height": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Height",
+            "rid": "ri.PonfBlock.height",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "prevHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PrevHash",
+            "rid": "ri.PonfBlock.prevHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "threshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Threshold",
+            "rid": "ri.PonfBlock.threshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "total": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Total",
+            "rid": "ri.PonfBlock.total",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PonfBlock.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PonfBlock",
+        "status": "ACTIVE",
+        "titleProperty": "blockId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiKinoko",
+    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-kinoko (Kinoko PoNF): NutrientFlow -> FlowThresholdCheck -> PonfBlock -> ChainVerification, KN1-KN7 charter gates, and gate receipts under ADR-2608130100 and ADR-0093.",
+    "displayName": "Kinoko PoNF Consensus Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-kinoko-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance status.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
