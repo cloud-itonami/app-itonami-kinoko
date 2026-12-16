@@ -19,30 +19,39 @@ import type {
 
 export namespace PonfBlock {
   export type PropertyKeys =
+    | 'blockHash'
     | 'blockId'
-    | 'blockRkey'
-    | 'blockUri'
+    | 'canonicalTargetId'
+    | 'checkId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flowCount'
-    | 'flowIdsJson'
-    | 'formedAt'
+    | 'flowId'
     | 'governanceStatus'
-    | 'hash'
     | 'height'
-    | 'prevHash'
+    | 'ontologyVerificationState'
+    | 'previousHash'
+    | 'repositoryAnchorId'
+    | 'sealedAt'
+    | 'sealedFlowCount'
     | 'threshold'
-    | 'total'
-    | 'validationDigest';
+    | 'updatedAt'
+    | 'validationDigest'
+    | 'verificationId';
 
   export interface Links {
-    readonly chainVerifications: ChainVerification.ObjectSet;
-    readonly flows: NutrientFlow.ObjectSet;
-    readonly thresholdChecks: FlowThresholdCheck.ObjectSet;
+    readonly sourceFlows: $SingleLinkAccessor<NutrientFlow>;
+    readonly triggeringCheck: $SingleLinkAccessor<FlowThresholdCheck>;
+    readonly verifyingRun: $SingleLinkAccessor<ChainVerification>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BlockHash'
+     */
+    readonly blockHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +61,15 @@ export namespace PonfBlock {
     /**
      *   property status: active
      *
-     *   display name: 'BlockRkey'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockRkey: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BlockUri'
+     *   display name: 'CheckId'
      */
-    readonly blockUri: $PropType['string'] | undefined;
+    readonly checkId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +91,9 @@ export namespace PonfBlock {
     /**
      *   property status: active
      *
-     *   display name: 'FlowCount'
+     *   display name: 'FlowId'
      */
-    readonly flowCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlowIdsJson'
-     */
-    readonly flowIdsJson: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FormedAt'
-     */
-    readonly formedAt: $PropType['timestamp'] | undefined;
+    readonly flowId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,21 +103,39 @@ export namespace PonfBlock {
     /**
      *   property status: active
      *
-     *   display name: 'Hash'
-     */
-    readonly hash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Height'
      */
     readonly height: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrevHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly prevHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PreviousHash'
+     */
+    readonly previousHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealedAt'
+     */
+    readonly sealedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealedFlowCount'
+     */
+    readonly sealedFlowCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,15 +145,21 @@ export namespace PonfBlock {
     /**
      *   property status: active
      *
-     *   display name: 'Total'
+     *   display name: 'UpdatedAt'
      */
-    readonly total: $PropType['double'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationId'
+     */
+    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -169,7 +190,7 @@ export interface PonfBlock extends $ObjectTypeDefinition {
     strictProps: PonfBlock.StrictProps;
     requiredProps: 'blockId';
     apiName: 'PonfBlock';
-    description: 'Fruiting-body PoNF block (cloud.itonami.apps.kinoko.block) sealing all pending flows into a local SHA-256 hash chain.';
+    description: 'A sealed block of nutrient flows forming one link in the local hash chain.';
     displayName: 'PoNF Block';
     icon: {
       type: 'blueprint';
@@ -178,20 +199,26 @@ export interface PonfBlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chainVerifications: $ObjectMetadata.Link<ChainVerification, true>;
-      flows: $ObjectMetadata.Link<NutrientFlow, true>;
-      thresholdChecks: $ObjectMetadata.Link<FlowThresholdCheck, true>;
+      sourceFlows: $ObjectMetadata.Link<NutrientFlow, false>;
+      triggeringCheck: $ObjectMetadata.Link<FlowThresholdCheck, false>;
+      verifyingRun: $ObjectMetadata.Link<ChainVerification, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'blockId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BlockHash'
+       */
+      blockHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +228,15 @@ export interface PonfBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlockRkey'
+       *   display name: 'CanonicalTargetId'
        */
-      blockRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BlockUri'
+       *   display name: 'CheckId'
        */
-      blockUri: $PropertyDef<'string', 'nullable', 'single'>;
+      checkId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +258,9 @@ export interface PonfBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowCount'
+       *   display name: 'FlowId'
        */
-      flowCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlowIdsJson'
-       */
-      flowIdsJson: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FormedAt'
-       */
-      formedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      flowId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,21 +270,39 @@ export interface PonfBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Hash'
-       */
-      hash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Height'
        */
       height: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrevHash'
+       *   display name: 'OntologyVerificationState'
        */
-      prevHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PreviousHash'
+       */
+      previousHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealedAt'
+       */
+      sealedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealedFlowCount'
+       */
+      sealedFlowCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,15 +312,21 @@ export interface PonfBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Total'
+       *   display name: 'UpdatedAt'
        */
-      total: $PropertyDef<'double', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationId'
+       */
+      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PonfBlock';
     status: 'ACTIVE';

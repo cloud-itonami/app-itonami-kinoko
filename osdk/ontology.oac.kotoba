@@ -1,0 +1,137 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kinoko
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kinokonutrientflow.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-kinoko")
+  (:iri-base "https://itonami.cloud/ns/kinoko-nutrient-flow#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kinoko-nutrient-flow/NutrientFlow
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kinoko-nutrient-flow/flowId)
+    (:required [:kinoko-nutrient-flow/flowId :kinoko-nutrient-flow/nutrientType :kinoko-nutrient-flow/quantity :kinoko-nutrient-flow/sourceLabel :kinoko-nutrient-flow/recordedAt :kinoko-nutrient-flow/isSealed])
+    (:invariant "The accumulated quantity of unsealed flows must never be negative and must be monotonically non-decreasing until a block is formed.")
+    (:meaning "Tracks the running total of unsealed nutrient flows and determines when the block threshold is reached."))
+
+  (class :kinoko-nutrient-flow/PonfBlock
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kinoko-nutrient-flow/blockId)
+    (:required [:kinoko-nutrient-flow/blockId :kinoko-nutrient-flow/height :kinoko-nutrient-flow/threshold :kinoko-nutrient-flow/blockHash :kinoko-nutrient-flow/previousHash :kinoko-nutrient-flow/sealedFlowCount :kinoko-nutrient-flow/sealedAt :kinoko-nutrient-flow/flowId :kinoko-nutrient-flow/checkId :kinoko-nutrient-flow/verificationId])
+    (:invariant "Each block's previousHash must equal the blockHash of the block at height minus one, and the genesis block's previousHash must be empty.")
+    (:meaning "Ensures that every block's hash is correctly computed from its contents and the previous block's hash, forming an unbroken local chain."))
+
+  (class :kinoko-nutrient-flow/ChainVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kinoko-nutrient-flow/verificationId)
+    (:required [:kinoko-nutrient-flow/verificationId :kinoko-nutrient-flow/verifiedBlockCount :kinoko-nutrient-flow/isChainValid :kinoko-nutrient-flow/verifiedAt :kinoko-nutrient-flow/failureReason])
+    (:invariant "No operation may produce a gate verdict of FAIL without a corresponding KinokoGateReceipt being issued.")
+    (:meaning "Validates that all operations within the Kinoko domain conform to the charter's governance constraints, including local-only execution."))
+
+  (class :kinoko-nutrient-flow/FlowThresholdCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kinoko-nutrient-flow/checkId)
+    (:required [:kinoko-nutrient-flow/checkId :kinoko-nutrient-flow/accumulatedQuantity :kinoko-nutrient-flow/thresholdValue :kinoko-nutrient-flow/isThresholdMet :kinoko-nutrient-flow/checkedAt])
+    (:invariant "A NutrientFlow with isSealed=true must have exactly one PonfBlock in its sealedBlocks link and must never change its quantity or sourceLabel")
+    (:meaning "Enforces that a nutrient flow can only be sealed into a block exactly once and that sealed flows are immutable."))
+
+  (class :kinoko-nutrient-flow/KinokoCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kinoko-nutrient-flow/gateId)
+    (:required [:kinoko-nutrient-flow/gateId :kinoko-nutrient-flow/gateVerdict :kinoko-nutrient-flow/charterVersion :kinoko-nutrient-flow/evaluatedAt :kinoko-nutrient-flow/isLocalOnly])
+    (:invariant "No object in this ontology may contain fields that reference external endpoints, and all storage keys must match the pattern itonami.kinoko.")
+    (:meaning "Guarantees that all ontology data is persisted only in local storage and never transmitted externally."))
+
+  (class :kinoko-nutrient-flow/KinokoGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kinoko-nutrient-flow/receiptId)
+    (:required [:kinoko-nutrient-flow/receiptId :kinoko-nutrient-flow/gateId :kinoko-nutrient-flow/operationLabel :kinoko-nutrient-flow/receiptIssuedAt :kinoko-nutrient-flow/isAcknowledged])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A receipt documenting the outcome of a charter gate evaluation for an operation."))
+
+  (relation :kinoko-nutrient-flow/flowSealedIntoBlock
+    (:from :kinoko-nutrient-flow/NutrientFlow)
+    (:to :kinoko-nutrient-flow/PonfBlock)
+    (:foreign-key :kinoko-nutrient-flow/flowId))
+
+  (relation :kinoko-nutrient-flow/checkTriggeredBlock
+    (:from :kinoko-nutrient-flow/FlowThresholdCheck)
+    (:to :kinoko-nutrient-flow/PonfBlock)
+    (:foreign-key :kinoko-nutrient-flow/checkId))
+
+  (relation :kinoko-nutrient-flow/gateIssuedReceipt
+    (:from :kinoko-nutrient-flow/KinokoCharterGate)
+    (:to :kinoko-nutrient-flow/KinokoGateReceipt)
+    (:foreign-key :kinoko-nutrient-flow/gateId))
+
+  (relation :kinoko-nutrient-flow/verificationCoversBlock
+    (:from :kinoko-nutrient-flow/ChainVerification)
+    (:to :kinoko-nutrient-flow/PonfBlock)
+    (:foreign-key :kinoko-nutrient-flow/verificationId))
+
+  (cross-relation :kinoko-nutrient-flow/kinokoNutrientFlowToRepositoryAnchor
+    (:from :kinoko-nutrient-flow/NutrientFlow)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kinoko-nutrient-flow/repositoryAnchorId))
+
+  (cross-relation :kinoko-nutrient-flow/kinokoNutrientFlowToCanonicalParent
+    (:from :kinoko-nutrient-flow/NutrientFlow)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kinoko-nutrient-flow/canonicalTargetId))
+
+  (action :kinoko-nutrient-flow/record-nutrient-flow
+    (:target :kinoko-nutrient-flow/NutrientFlow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new nutrient flow contribution with quantity, type, and source label."))
+
+  (action :kinoko-nutrient-flow/check-flow-threshold
+    (:target :kinoko-nutrient-flow/FlowThresholdCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether accumulated unsealed flows meet the block formation threshold."))
+
+  (action :kinoko-nutrient-flow/form-pof-block
+    (:target :kinoko-nutrient-flow/PonfBlock)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals all unsealed flows into a single block and computes the block hash chained to the previous block."))
+
+  (action :kinoko-nutrient-flow/verify-chain-integrity
+    (:target :kinoko-nutrient-flow/ChainVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recomputes all block hashes in height order and records whether the chain is valid."))
+
+  (action :kinoko-nutrient-flow/evaluate-charter-gate
+    (:target :kinoko-nutrient-flow/KinokoCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks whether a proposed operation conforms to the Kinoko charter governance rules."))
+
+  (action :kinoko-nutrient-flow/issue-gate-receipt
+    (:target :kinoko-nutrient-flow/KinokoGateReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a receipt documenting the outcome of a charter gate evaluation."))
+
+)
