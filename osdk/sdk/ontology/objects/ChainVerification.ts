@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PonfBlock } from './PonfBlock.js';
-import type { KinokoCharterGate } from './KinokoCharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,57 +17,38 @@ import type {
 
 export namespace ChainVerification {
   export type PropertyKeys =
-    | 'brokenAtHeight'
-    | 'chainLength'
-    | 'chainOk'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainParityVerified'
     | 'egressPermitted'
     | 'executionMode'
-    | 'executionPlane'
+    | 'failureReason'
     | 'governanceStatus'
-    | 'headBlockId'
-    | 'headHash'
+    | 'isChainValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest'
     | 'verificationId'
-    | 'verifiedAt';
+    | 'verifiedAt'
+    | 'verifiedBlockCount';
 
   export interface Links {
-    readonly charterGates: KinokoCharterGate.ObjectSet;
-    readonly headBlock: $SingleLinkAccessor<PonfBlock>;
+    readonly verifiedBlocks: PonfBlock.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrokenAtHeight'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brokenAtHeight: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChainLength'
-     */
-    readonly chainLength: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChainOk'
-     */
-    readonly chainOk: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainParityVerified'
-     */
-    readonly domainParityVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +64,9 @@ export namespace ChainVerification {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'FailureReason'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
+    readonly failureReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,15 +76,27 @@ export namespace ChainVerification {
     /**
      *   property status: active
      *
-     *   display name: 'HeadBlockId'
+     *   display name: 'IsChainValid'
      */
-    readonly headBlockId: $PropType['string'] | undefined;
+    readonly isChainValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HeadHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly headHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -123,6 +115,12 @@ export namespace ChainVerification {
      *   display name: 'VerifiedAt'
      */
     readonly verifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedBlockCount'
+     */
+    readonly verifiedBlockCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -153,7 +151,7 @@ export interface ChainVerification extends $ObjectTypeDefinition {
     strictProps: ChainVerification.StrictProps;
     requiredProps: 'verificationId';
     apiName: 'ChainVerification';
-    description: 'Height-ordered SHA-256 hash-chain verification snapshot against PonfBlock records and src/domain/index.ts parity.';
+    description: 'A record of a local chain integrity verification run.';
     displayName: 'Chain Verification';
     icon: {
       type: 'blueprint';
@@ -162,14 +160,13 @@ export interface ChainVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGates: $ObjectMetadata.Link<KinokoCharterGate, true>;
-      headBlock: $ObjectMetadata.Link<PonfBlock, false>;
+      verifiedBlocks: $ObjectMetadata.Link<PonfBlock, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'verificationId';
@@ -178,33 +175,15 @@ export interface ChainVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrokenAtHeight'
+       *   display name: 'CanonicalTargetId'
        */
-      brokenAtHeight: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChainLength'
-       */
-      chainLength: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChainOk'
-       */
-      chainOk: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainParityVerified'
-       */
-      domainParityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,9 +199,9 @@ export interface ChainVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'FailureReason'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,15 +211,27 @@ export interface ChainVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeadBlockId'
+       *   display name: 'IsChainValid'
        */
-      headBlockId: $PropertyDef<'string', 'nullable', 'single'>;
+      isChainValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HeadHash'
+       *   display name: 'OntologyVerificationState'
        */
-      headHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,6 +250,12 @@ export interface ChainVerification extends $ObjectTypeDefinition {
        *   display name: 'VerifiedAt'
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedBlockCount'
+       */
+      verifiedBlockCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ChainVerification';
     status: 'ACTIVE';

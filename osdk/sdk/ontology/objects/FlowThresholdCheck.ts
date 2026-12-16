@@ -17,30 +17,38 @@ import type {
 
 export namespace FlowThresholdCheck {
   export type PropertyKeys =
-    | 'blockId'
+    | 'accumulatedQuantity'
+    | 'canonicalTargetId'
     | 'checkedAt'
     | 'checkId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pendingCount'
-    | 'pendingTotal'
-    | 'reached'
-    | 'threshold'
+    | 'isThresholdMet'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'thresholdValue'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ponfBlock: $SingleLinkAccessor<PonfBlock>;
+    readonly formedBlocks: PonfBlock.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlockId'
+     *   display name: 'AccumulatedQuantity'
      */
-    readonly blockId: $PropType['string'] | undefined;
+    readonly accumulatedQuantity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,27 +88,33 @@ export namespace FlowThresholdCheck {
     /**
      *   property status: active
      *
-     *   display name: 'PendingCount'
+     *   display name: 'IsThresholdMet'
      */
-    readonly pendingCount: $PropType['integer'] | undefined;
+    readonly isThresholdMet: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PendingTotal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pendingTotal: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Reached'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reached: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Threshold'
+     *   display name: 'ThresholdValue'
      */
-    readonly threshold: $PropType['double'] | undefined;
+    readonly thresholdValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface FlowThresholdCheck extends $ObjectTypeDefinition {
     strictProps: FlowThresholdCheck.StrictProps;
     requiredProps: 'checkId';
     apiName: 'FlowThresholdCheck';
-    description: 'Deterministic PoNF pending-flow threshold check evaluating whether pending NutrientFlow contributions meet or exceed threshold.';
+    description: 'An evaluation of whether accumulated unsealed flows meet the block threshold.';
     displayName: 'Flow Threshold Check';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface FlowThresholdCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ponfBlock: $ObjectMetadata.Link<PonfBlock, false>;
+      formedBlocks: $ObjectMetadata.Link<PonfBlock, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'checkId';
@@ -161,9 +175,15 @@ export interface FlowThresholdCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlockId'
+       *   display name: 'AccumulatedQuantity'
        */
-      blockId: $PropertyDef<'string', 'nullable', 'single'>;
+      accumulatedQuantity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +223,33 @@ export interface FlowThresholdCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PendingCount'
+       *   display name: 'IsThresholdMet'
        */
-      pendingCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isThresholdMet: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PendingTotal'
+       *   display name: 'OntologyVerificationState'
        */
-      pendingTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reached'
+       *   display name: 'RepositoryAnchorId'
        */
-      reached: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Threshold'
+       *   display name: 'ThresholdValue'
        */
-      threshold: $PropertyDef<'double', 'nullable', 'single'>;
+      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

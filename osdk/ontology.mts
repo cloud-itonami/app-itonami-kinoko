@@ -1,18 +1,13 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  FLOW_STATUSES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  KINOKO_CHARTER_GATES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -28,469 +23,517 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredDbl = () => ({ customParameterType: "double" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-// 1 Interface: KinokoGovernedArtifact
-export const kinokoGovernedArtifact = defineInterface({
-  apiName: "KinokoGovernedArtifact",
-  displayName: "Kinoko Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-kinoko (Kinoko PoNF) consensus objects governed under charter gates KN1-KN7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: kinokoGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: NutrientFlow (cloud.itonami.apps.kinoko.flow)
-export const nutrientFlow = defineObject({
+export const objNutrientFlow = defineObject({
   apiName: "NutrientFlow",
   displayName: "Nutrient Flow",
   pluralDisplayName: "Nutrient Flows",
-  description:
-    "PoNF nutrient-flow contribution (cloud.itonami.apps.kinoko.flow) transitioning from pending to sealed once included in a PonfBlock.",
+  description: "A single nutrient contribution record that accumulates toward a block threshold.",
   primaryKeyPropertyApiName: "flowId",
   titlePropertyApiName: "flowId",
   implementsInterfaces: interfaceMapping,
   properties: {
     flowId: str(),
-    flowUri: str(),
-    flowRkey: str(),
-    contributor: str(),
-    amount: dbl(),
-    flowStatus: str(),
-    blockId: str(),
-    localOnlyStorageKey: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    nutrientType: str(),
+    quantity: dbl(),
+    sourceLabel: str(),
     recordedAt: ts(),
+    isSealed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 2/6: FlowThresholdCheck
-export const flowThresholdCheck = defineObject({
-  apiName: "FlowThresholdCheck",
-  displayName: "Flow Threshold Check",
-  pluralDisplayName: "Flow Threshold Checks",
-  description:
-    "Deterministic PoNF pending-flow threshold check evaluating whether pending NutrientFlow contributions meet or exceed threshold.",
-  primaryKeyPropertyApiName: "checkId",
-  titlePropertyApiName: "checkId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    checkId: str(),
-    threshold: dbl(),
-    pendingTotal: dbl(),
-    pendingCount: int(),
-    reached: bool(),
-    blockId: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    checkedAt: ts(),
-    createdAt: ts(),
-  },
-});
-
-// 3/6: PonfBlock (cloud.itonami.apps.kinoko.block)
-export const ponfBlock = defineObject({
+export const objPonfBlock = defineObject({
   apiName: "PonfBlock",
   displayName: "PoNF Block",
   pluralDisplayName: "PoNF Blocks",
-  description:
-    "Fruiting-body PoNF block (cloud.itonami.apps.kinoko.block) sealing all pending flows into a local SHA-256 hash chain.",
+  description: "A sealed block of nutrient flows forming one link in the local hash chain.",
   primaryKeyPropertyApiName: "blockId",
   titlePropertyApiName: "blockId",
   implementsInterfaces: interfaceMapping,
   properties: {
     blockId: str(),
-    blockUri: str(),
-    blockRkey: str(),
     height: int(),
-    prevHash: str(),
-    hash: str(),
     threshold: dbl(),
-    total: dbl(),
-    flowCount: int(),
-    flowIdsJson: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    formedAt: ts(),
+    blockHash: str(),
+    previousHash: str(),
+    sealedFlowCount: int(),
+    sealedAt: ts(),
+    flowId: str(),
+    checkId: str(),
+    verificationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 4/6: ChainVerification
-export const chainVerification = defineObject({
+export const objChainVerification = defineObject({
   apiName: "ChainVerification",
   displayName: "Chain Verification",
   pluralDisplayName: "Chain Verifications",
-  description:
-    "Height-ordered SHA-256 hash-chain verification snapshot against PonfBlock records and src/domain/index.ts parity.",
+  description: "A record of a local chain integrity verification run.",
   primaryKeyPropertyApiName: "verificationId",
   titlePropertyApiName: "verificationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     verificationId: str(),
-    headBlockId: str(),
-    headHash: str(),
-    chainLength: int(),
-    chainOk: bool(),
-    brokenAtHeight: int(),
-    domainParityVerified: bool(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    verifiedBlockCount: int(),
+    isChainValid: bool(),
     verifiedAt: ts(),
+    failureReason: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5/6: KinokoCharterGate (KN1-KN7)
-export const kinokoCharterGate = defineObject({
+export const objFlowThresholdCheck = defineObject({
+  apiName: "FlowThresholdCheck",
+  displayName: "Flow Threshold Check",
+  pluralDisplayName: "Flow Threshold Checks",
+  description: "An evaluation of whether accumulated unsealed flows meet the block threshold.",
+  primaryKeyPropertyApiName: "checkId",
+  titlePropertyApiName: "checkId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    checkId: str(),
+    accumulatedQuantity: dbl(),
+    thresholdValue: dbl(),
+    isThresholdMet: bool(),
+    checkedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKinokoCharterGate = defineObject({
   apiName: "KinokoCharterGate",
   displayName: "Kinoko Charter Gate",
   pluralDisplayName: "Kinoko Charter Gates",
-  description:
-    "Fail-closed Kinoko charter gate (KN1-KN7) enforcing flow validation, causal PoNF block hash-chain ordering, integer/bounded invariants, deterministic domain parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and control-plane hygiene.",
+  description: "A governance gate that validates whether an operation conforms to the Kinoko charter rules.",
   primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  titlePropertyApiName: "gateId",
   implementsInterfaces: interfaceMapping,
   properties: {
     gateId: str(),
-    verificationId: str(),
-    gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
-    verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    gateVerdict: str(),
+    charterVersion: str(),
     evaluatedAt: ts(),
+    isLocalOnly: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: KinokoGateReceipt
-export const kinokoGateReceipt = defineObject({
+export const objKinokoGateReceipt = defineObject({
   apiName: "KinokoGateReceipt",
   displayName: "Kinoko Gate Receipt",
   pluralDisplayName: "Kinoko Gate Receipts",
-  description:
-    "Verifiable admission and execution receipt for a Kinoko charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+  description: "A receipt documenting the outcome of a charter gate evaluation for an operation.",
   primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateCode",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
     receiptId: str(),
     gateId: str(),
-    gateCode: str(),
-    targetId: str(),
-    actor: str(),
-    executionPlane: str(),
-    verdict: str(),
-    dryRunDigest: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    recordedAt: ts(),
+    operationLabel: str(),
+    receiptIssuedAt: ts(),
+    isAcknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5 LinkTypes (10 directed links)
-export const linkBlockToFlows = defineLink({
-  apiName: "blockToFlows",
+export const linkFlowSealedIntoBlock = defineLink({
+  apiName: "flowSealedIntoBlock",
   one: {
-    object: ponfBlock,
+    object: objNutrientFlow,
     metadata: {
-      apiName: "flows",
-      displayName: "Nutrient Flow",
-      pluralDisplayName: "Nutrient Flows",
+      apiName: "sealedBlocks",
+      displayName: "sealedBlocks",
+      pluralDisplayName: "sealedBlocks",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: nutrientFlow,
+    object: objPonfBlock,
     metadata: {
-      apiName: "ponfBlock",
-      displayName: "PoNF Block",
-      pluralDisplayName: "PoNF Blocks",
+      apiName: "sourceFlows",
+      displayName: "sourceFlows",
+      pluralDisplayName: "sourceFlows",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "blockId",
+  manyForeignKeyProperty: "flowId",
 });
 
-export const linkBlockToThresholdChecks = defineLink({
-  apiName: "blockToThresholdChecks",
+export const linkCheckTriggeredBlock = defineLink({
+  apiName: "checkTriggeredBlock",
   one: {
-    object: ponfBlock,
+    object: objFlowThresholdCheck,
     metadata: {
-      apiName: "thresholdChecks",
-      displayName: "Flow Threshold Check",
-      pluralDisplayName: "Flow Threshold Checks",
+      apiName: "formedBlocks",
+      displayName: "formedBlocks",
+      pluralDisplayName: "formedBlocks",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: flowThresholdCheck,
+    object: objPonfBlock,
     metadata: {
-      apiName: "ponfBlock",
-      displayName: "PoNF Block",
-      pluralDisplayName: "PoNF Blocks",
+      apiName: "triggeringCheck",
+      displayName: "triggeringCheck",
+      pluralDisplayName: "triggeringCheck",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "blockId",
+  manyForeignKeyProperty: "checkId",
 });
 
-export const linkHeadBlockToVerifications = defineLink({
-  apiName: "headBlockToVerifications",
+export const linkGateIssuedReceipt = defineLink({
+  apiName: "gateIssuedReceipt",
   one: {
-    object: ponfBlock,
+    object: objKinokoCharterGate,
     metadata: {
-      apiName: "chainVerifications",
-      displayName: "Chain Verification",
-      pluralDisplayName: "Chain Verifications",
+      apiName: "issuedReceipts",
+      displayName: "issuedReceipts",
+      pluralDisplayName: "issuedReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: chainVerification,
+    object: objKinokoGateReceipt,
     metadata: {
-      apiName: "headBlock",
-      displayName: "Head Block",
-      pluralDisplayName: "Head Blocks",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "headBlockId",
-});
-
-export const linkVerificationToCharterGates = defineLink({
-  apiName: "verificationToCharterGates",
-  one: {
-    object: chainVerification,
-    metadata: {
-      apiName: "charterGates",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: kinokoCharterGate,
-    metadata: {
-      apiName: "chainVerification",
-      displayName: "Chain Verification",
-      pluralDisplayName: "Chain Verifications",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "verificationId",
-});
-
-export const linkCharterGateToGateReceipts = defineLink({
-  apiName: "charterGateToGateReceipts",
-  one: {
-    object: kinokoCharterGate,
-    metadata: {
-      apiName: "gateReceipts",
-      displayName: "Gate Receipt",
-      pluralDisplayName: "Gate Receipts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: kinokoGateReceipt,
-    metadata: {
-      apiName: "charterGate",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      apiName: "sourceGate",
+      displayName: "sourceGate",
+      pluralDisplayName: "sourceGate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "gateId",
 });
 
-// 5 ActionTypes (all enforcing VALIDATE_ONLY -> VALIDATE_AND_EXECUTE with SHA-256 ticket binding)
-export const actionRecordFlow = defineCreateObjectAction({
-  objectType: nutrientFlow,
-  apiName: "record-flow",
-  displayName: "Record Flow",
+export const linkVerificationCoversBlock = defineLink({
+  apiName: "verificationCoversBlock",
+  one: {
+    object: objChainVerification,
+    metadata: {
+      apiName: "verifiedBlocks",
+      displayName: "verifiedBlocks",
+      pluralDisplayName: "verifiedBlocks",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPonfBlock,
+    metadata: {
+      apiName: "verifyingRun",
+      displayName: "verifyingRun",
+      pluralDisplayName: "verifyingRun",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "verificationId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kinokoNutrientFlowToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kinokoNutrientFlowGovernedRecords",
+      displayName: "kinokoNutrientFlowGovernedRecords",
+      pluralDisplayName: "kinokoNutrientFlowGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNutrientFlow,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kinokoNutrientFlowToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kinokoNutrientFlowDomainItems",
+      displayName: "kinokoNutrientFlowDomainItems",
+      pluralDisplayName: "kinokoNutrientFlowDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNutrientFlow,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRecordNutrientFlow = defineCreateObjectAction({
+  objectType: objNutrientFlow,
+  apiName: "record-nutrient-flow",
+  displayName: "Record Nutrient Flow",
+  description: "Records a new nutrient flow contribution with quantity, type, and source label.",
   status: "active",
   parameterConfiguration: {
-    flowId: requiredStr(),
-    flowUri: requiredStr(),
-    flowRkey: requiredStr(),
-    contributor: requiredStr(),
-    amount: requiredDbl(),
-    flowStatus: requiredChoice(FLOW_STATUSES),
-    blockId: requiredStr(),
-    localOnlyStorageKey: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    recordedAt: requiredTs(),
-    createdAt: requiredTs(),
+    flowId: reqStr(),
+    nutrientType: reqStr(),
+    quantity: reqDbl(),
+    sourceLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const actionRecordThresholdCheck = defineCreateObjectAction({
-  objectType: flowThresholdCheck,
-  apiName: "record-threshold-check",
-  displayName: "Record Threshold Check",
+export const actionCheckFlowThreshold = defineCreateObjectAction({
+  objectType: objFlowThresholdCheck,
+  apiName: "check-flow-threshold",
+  displayName: "Check Flow Threshold",
+  description: "Evaluates whether accumulated unsealed flows meet the block formation threshold.",
   status: "active",
   parameterConfiguration: {
-    checkId: requiredStr(),
-    threshold: requiredDbl(),
-    pendingTotal: requiredDbl(),
-    pendingCount: requiredInt(),
-    reached: requiredBool(),
-    blockId: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    checkedAt: requiredTs(),
-    createdAt: requiredTs(),
+    checkId: reqStr(),
+    accumulatedQuantity: reqDbl(),
+    thresholdValue: reqDbl(),
+    isThresholdMet: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const actionFormPonfBlock = defineCreateObjectAction({
-  objectType: ponfBlock,
-  apiName: "form-ponf-block",
+export const actionFormPofBlock = defineCreateObjectAction({
+  objectType: objPonfBlock,
+  apiName: "form-pof-block",
   displayName: "Form PoNF Block",
+  description: "Seals all unsealed flows into a single block and computes the block hash chained to the previous block.",
   status: "active",
   parameterConfiguration: {
-    blockId: requiredStr(),
-    blockUri: requiredStr(),
-    blockRkey: requiredStr(),
-    height: requiredInt(),
-    prevHash: requiredStr(),
-    hash: requiredStr(),
-    threshold: requiredDbl(),
-    total: requiredDbl(),
-    flowCount: requiredInt(),
-    flowIdsJson: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    formedAt: requiredTs(),
-    createdAt: requiredTs(),
+    blockId: reqStr(),
+    height: reqInt(),
+    threshold: reqDbl(),
+    blockHash: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const actionRecordChainVerification = defineCreateObjectAction({
-  objectType: chainVerification,
-  apiName: "record-chain-verification",
-  displayName: "Record Chain Verification",
+export const actionVerifyChainIntegrity = defineCreateObjectAction({
+  objectType: objChainVerification,
+  apiName: "verify-chain-integrity",
+  displayName: "Verify Chain Integrity",
+  description: "Recomputes all block hashes in height order and records whether the chain is valid.",
   status: "active",
   parameterConfiguration: {
-    verificationId: requiredStr(),
-    headBlockId: requiredStr(),
-    headHash: requiredStr(),
-    chainLength: requiredInt(),
-    chainOk: requiredBool(),
-    brokenAtHeight: requiredInt(),
-    domainParityVerified: requiredBool(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    verifiedAt: requiredTs(),
-    createdAt: requiredTs(),
+    verificationId: reqStr(),
+    verifiedBlockCount: reqInt(),
+    isChainValid: reqBool(),
+    verifiedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const actionVerifyKinokoCharterGate = defineCreateObjectAction({
-  objectType: kinokoCharterGate,
-  apiName: "verify-kinoko-charter-gate",
-  displayName: "Verify Kinoko Charter Gate",
+export const actionEvaluateCharterGate = defineCreateObjectAction({
+  objectType: objKinokoCharterGate,
+  apiName: "evaluate-charter-gate",
+  displayName: "Evaluate Charter Gate",
+  description: "Checks whether a proposed operation conforms to the Kinoko charter governance rules.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    verificationId: requiredStr(),
-    gateCode: requiredChoice(KINOKO_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    gateId: reqStr(),
+    gateVerdict: reqStr(),
+    charterVersion: reqStr(),
+    evaluatedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueGateReceipt = defineCreateObjectAction({
+  objectType: objKinokoGateReceipt,
+  apiName: "issue-gate-receipt",
+  displayName: "Issue Gate Receipt",
+  description: "Issues a receipt documenting the outcome of a charter gate evaluation.",
+  status: "active",
+  parameterConfiguration: {
+    receiptId: reqStr(),
+    gateId: reqStr(),
+    operationLabel: reqStr(),
+    receiptIssuedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

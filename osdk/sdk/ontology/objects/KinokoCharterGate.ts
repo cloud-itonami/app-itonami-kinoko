@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChainVerification } from './ChainVerification.js';
 import type { KinokoGateReceipt } from './KinokoGateReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,33 +17,44 @@ import type {
 
 export namespace KinokoCharterGate {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'charterVersion'
+    | 'createdAt'
     | 'egressPermitted'
     | 'evaluatedAt'
     | 'executionMode'
-    | 'executionPlane'
-    | 'failureReason'
-    | 'gateCode'
     | 'gateId'
-    | 'gateTitle'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'invariantSummary'
-    | 'validationDigest'
-    | 'verdict'
-    | 'verificationId';
+    | 'isLocalOnly'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly chainVerification: $SingleLinkAccessor<ChainVerification>;
-    readonly gateReceipts: KinokoGateReceipt.ObjectSet;
+    readonly issuedReceipts: KinokoGateReceipt.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterVersion'
+     */
+    readonly charterVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -66,33 +76,15 @@ export namespace KinokoCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GateId'
      */
     readonly gateId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GateTitle'
+     *   display name: 'GateVerdict'
      */
-    readonly gateTitle: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,27 +94,33 @@ export namespace KinokoCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'InvariantSummary'
+     *   display name: 'IsLocalOnly'
      */
-    readonly invariantSummary: $PropType['string'] | undefined;
+    readonly isLocalOnly: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationId'
-     */
-    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -153,7 +151,7 @@ export interface KinokoCharterGate extends $ObjectTypeDefinition {
     strictProps: KinokoCharterGate.StrictProps;
     requiredProps: 'gateId';
     apiName: 'KinokoCharterGate';
-    description: 'Fail-closed Kinoko charter gate (KN1-KN7) enforcing flow validation, causal PoNF block hash-chain ordering, integer/bounded invariants, deterministic domain parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and control-plane hygiene.';
+    description: 'A governance gate that validates whether an operation conforms to the Kinoko charter rules.';
     displayName: 'Kinoko Charter Gate';
     icon: {
       type: 'blueprint';
@@ -162,14 +160,13 @@ export interface KinokoCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chainVerification: $ObjectMetadata.Link<ChainVerification, false>;
-      gateReceipts: $ObjectMetadata.Link<KinokoGateReceipt, true>;
+      issuedReceipts: $ObjectMetadata.Link<KinokoGateReceipt, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'gateId';
@@ -178,9 +175,21 @@ export interface KinokoCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterVersion'
+       */
+      charterVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,33 +211,15 @@ export interface KinokoCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GateId'
        */
       gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateTitle'
+       *   display name: 'GateVerdict'
        */
-      gateTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,31 +229,37 @@ export interface KinokoCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvariantSummary'
+       *   display name: 'IsLocalOnly'
        */
-      invariantSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      isLocalOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationId'
-       */
-      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KinokoCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'gateId';
     type: 'object';
     visibility: undefined;
   };

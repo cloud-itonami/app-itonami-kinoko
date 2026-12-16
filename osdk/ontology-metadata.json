@@ -1,41 +1,50 @@
 {
   "actionTypes": {
-    "form-ponf-block": {
-      "apiName": "form-ponf-block",
-      "description": "",
-      "displayName": "Form PoNF Block",
+    "check-flow-threshold": {
+      "apiName": "check-flow-threshold",
+      "description": "Evaluates whether accumulated unsealed flows meet the block formation threshold.",
+      "displayName": "Check Flow Threshold",
       "operations": [
         {
-          "objectTypeApiName": "PonfBlock",
+          "objectTypeApiName": "FlowThresholdCheck",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "blockId": {
+        "accumulatedQuantity": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "BlockId",
+          "displayName": "AccumulatedQuantity",
           "required": true,
           "typeClasses": []
         },
-        "blockRkey": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlockRkey",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
           "required": true,
           "typeClasses": []
         },
-        "blockUri": {
+        "checkedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "BlockUri",
-          "required": true,
+          "displayName": "CheckedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -83,33 +92,6 @@
             }
           }
         },
-        "flowCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FlowCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "flowIdsJson": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FlowIdsJson",
-          "required": true,
-          "typeClasses": []
-        },
-        "formedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FormedAt",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -145,49 +127,49 @@
             }
           }
         },
-        "hash": {
+        "isThresholdMet": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsThresholdMet",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Hash",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "height": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Height",
-          "required": true,
-          "typeClasses": []
-        },
-        "prevHash": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PrevHash",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "threshold": {
+        "thresholdValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Threshold",
+          "displayName": "ThresholdValue",
           "required": true,
           "typeClasses": []
         },
-        "total": {
+        "updatedAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Total",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -200,44 +182,35 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.form-ponf-block",
+      "rid": "ri.action.check-flow-threshold",
       "status": "ACTIVE"
     },
-    "record-chain-verification": {
-      "apiName": "record-chain-verification",
-      "description": "",
-      "displayName": "Record Chain Verification",
+    "evaluate-charter-gate": {
+      "apiName": "evaluate-charter-gate",
+      "description": "Checks whether a proposed operation conforms to the Kinoko charter governance rules.",
+      "displayName": "Evaluate Charter Gate",
       "operations": [
         {
-          "objectTypeApiName": "ChainVerification",
+          "objectTypeApiName": "KinokoCharterGate",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "brokenAtHeight": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BrokenAtHeight",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "chainLength": {
+        "charterVersion": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ChainLength",
-          "required": true,
-          "typeClasses": []
-        },
-        "chainOk": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ChainOk",
+          "displayName": "CharterVersion",
           "required": true,
           "typeClasses": []
         },
@@ -250,12 +223,206 @@
           "required": true,
           "typeClasses": []
         },
-        "domainParityVerified": {
+        "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "DomainParityVerified",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateVerdict": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateVerdict",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isLocalOnly": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLocalOnly",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-charter-gate",
+      "status": "ACTIVE"
+    },
+    "form-pof-block": {
+      "apiName": "form-pof-block",
+      "description": "Seals all unsealed flows into a single block and computes the block hash chained to the previous block.",
+      "displayName": "Form PoNF Block",
+      "operations": [
+        {
+          "objectTypeApiName": "PonfBlock",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "blockHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "blockId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BlockId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -295,32 +462,14 @@
             }
           }
         },
-        "executionPlane": {
+        "flowId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "displayName": "FlowId",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -357,22 +506,76 @@
             }
           }
         },
-        "headBlockId": {
+        "height": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "HeadBlockId",
+          "displayName": "Height",
           "required": true,
           "typeClasses": []
         },
-        "headHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HeadHash",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "previousHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PreviousHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sealedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SealedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sealedFlowCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SealedFlowCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "threshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Threshold",
           "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -390,26 +593,202 @@
           },
           "description": "",
           "displayName": "VerificationId",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.form-pof-block",
+      "status": "ACTIVE"
+    },
+    "issue-gate-receipt": {
+      "apiName": "issue-gate-receipt",
+      "description": "Issues a receipt documenting the outcome of a charter gate evaluation.",
+      "displayName": "Issue Gate Receipt",
+      "operations": [
+        {
+          "objectTypeApiName": "KinokoGateReceipt",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "verifiedAt": {
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerifiedAt",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isAcknowledged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAcknowledged",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "receiptId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptId",
+          "required": true,
+          "typeClasses": []
+        },
+        "receiptIssuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReceiptIssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.record-chain-verification",
+      "rid": "ri.action.issue-gate-receipt",
       "status": "ACTIVE"
     },
-    "record-flow": {
-      "apiName": "record-flow",
-      "description": "",
-      "displayName": "Record Flow",
+    "record-nutrient-flow": {
+      "apiName": "record-nutrient-flow",
+      "description": "Records a new nutrient flow contribution with quantity, type, and source label.",
+      "displayName": "Record Nutrient Flow",
       "operations": [
         {
           "objectTypeApiName": "NutrientFlow",
@@ -417,31 +796,13 @@
         }
       ],
       "parameters": {
-        "amount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Amount",
-          "required": true,
-          "typeClasses": []
-        },
-        "blockId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlockId",
-          "required": true,
-          "typeClasses": []
-        },
-        "contributor": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Contributor",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -498,51 +859,6 @@
           "required": true,
           "typeClasses": []
         },
-        "flowRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FlowRkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "flowStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FlowStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "pending",
-                    "value": "pending"
-                  },
-                  {
-                    "displayName": "sealed",
-                    "value": "sealed"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "flowUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FlowUri",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -578,12 +894,39 @@
             }
           }
         },
-        "localOnlyStorageKey": {
+        "isSealed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSealed",
+          "required": false,
+          "typeClasses": []
+        },
+        "nutrientType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocalOnlyStorageKey",
+          "displayName": "NutrientType",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quantity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Quantity",
           "required": true,
           "typeClasses": []
         },
@@ -593,7 +936,34 @@
           },
           "description": "",
           "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceLabel",
           "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -606,45 +976,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.record-flow",
+      "rid": "ri.action.record-nutrient-flow",
       "status": "ACTIVE"
     },
-    "record-threshold-check": {
-      "apiName": "record-threshold-check",
-      "description": "",
-      "displayName": "Record Threshold Check",
+    "verify-chain-integrity": {
+      "apiName": "verify-chain-integrity",
+      "description": "Recomputes all block hashes in height order and records whether the chain is valid.",
+      "displayName": "Verify Chain Integrity",
       "operations": [
         {
-          "objectTypeApiName": "FlowThresholdCheck",
+          "objectTypeApiName": "ChainVerification",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "blockId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlockId",
-          "required": true,
-          "typeClasses": []
-        },
-        "checkId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CheckId",
-          "required": true,
-          "typeClasses": []
-        },
-        "checkedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CheckedAt",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -692,254 +1044,13 @@
             }
           }
         },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "pendingCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PendingCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "pendingTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PendingTotal",
-          "required": true,
-          "typeClasses": []
-        },
-        "reached": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Reached",
-          "required": true,
-          "typeClasses": []
-        },
-        "threshold": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Threshold",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-threshold-check",
-      "status": "ACTIVE"
-    },
-    "verify-kinoko-charter-gate": {
-      "apiName": "verify-kinoko-charter-gate",
-      "description": "",
-      "displayName": "Verify Kinoko Charter Gate",
-      "operations": [
-        {
-          "objectTypeApiName": "KinokoCharterGate",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "adrReference": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdrReference",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "evaluatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
         "failureReason": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "FailureReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "KN1",
-                    "value": "KN1"
-                  },
-                  {
-                    "displayName": "KN2",
-                    "value": "KN2"
-                  },
-                  {
-                    "displayName": "KN3",
-                    "value": "KN3"
-                  },
-                  {
-                    "displayName": "KN4",
-                    "value": "KN4"
-                  },
-                  {
-                    "displayName": "KN5",
-                    "value": "KN5"
-                  },
-                  {
-                    "displayName": "KN6",
-                    "value": "KN6"
-                  },
-                  {
-                    "displayName": "KN7",
-                    "value": "KN7"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateTitle",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -977,13 +1088,40 @@
             }
           }
         },
-        "invariantSummary": {
+        "isChainValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsChainValid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvariantSummary",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -994,33 +1132,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "verificationId": {
           "dataType": {
@@ -1030,125 +1141,135 @@
           "displayName": "VerificationId",
           "required": true,
           "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedBlockCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VerifiedBlockCount",
+          "required": true,
+          "typeClasses": []
         }
       },
-      "rid": "ri.action.verify-kinoko-charter-gate",
+      "rid": "ri.action.verify-chain-integrity",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "KinokoGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "KinokoGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-kinoko (Kinoko PoNF) consensus objects governed under charter gates KN1-KN7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Kinoko Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KinokoGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.KinokoGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ChainVerification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KinokoGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1157,20 +1278,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "headBlock",
-          "cardinality": "ONE",
-          "displayName": "Head Block",
-          "foreignKeyPropertyApiName": "headBlockId",
-          "linkTypeRid": "ri.PonfBlock.head-block-to-verifications.ChainVerification",
-          "objectTypeApiName": "PonfBlock",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "charterGates",
+          "apiName": "verifiedBlocks",
           "cardinality": "MANY",
-          "displayName": "Charter Gate",
-          "linkTypeRid": "ri.ChainVerification.verification-to-charter-gates.KinokoCharterGate",
-          "objectTypeApiName": "KinokoCharterGate",
+          "displayName": "verifiedBlocks",
+          "linkTypeRid": "ri.ChainVerification.verification-covers-block.PonfBlock",
+          "objectTypeApiName": "PonfBlock",
           "status": "ACTIVE"
         }
       ],
@@ -1178,7 +1290,7 @@
         "aliases": [],
         "apiName": "ChainVerification",
         "datasources": [],
-        "description": "Height-ordered SHA-256 hash-chain verification snapshot against PonfBlock records and src/domain/index.ts parity.",
+        "description": "A record of a local chain integrity verification run.",
         "displayName": "Chain Verification",
         "icon": {
           "color": "#2D72D2",
@@ -1188,36 +1300,12 @@
         "pluralDisplayName": "",
         "primaryKey": "verificationId",
         "properties": {
-          "brokenAtHeight": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BrokenAtHeight",
-            "rid": "ri.ChainVerification.brokenAtHeight",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "chainLength": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ChainLength",
-            "rid": "ri.ChainVerification.chainLength",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "chainOk": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ChainOk",
-            "rid": "ri.ChainVerification.chainOk",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChainVerification.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1230,18 +1318,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ChainVerification.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainParityVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DomainParityVerified",
-            "rid": "ri.ChainVerification.domainParityVerified",
             "status": {
               "type": "active"
             },
@@ -1272,12 +1348,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
+          "failureReason": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.ChainVerification.executionPlane",
+            "displayName": "FailureReason",
+            "rid": "ri.ChainVerification.failureReason",
             "status": {
               "type": "active"
             },
@@ -1296,24 +1372,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "headBlockId": {
+          "isChainValid": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "HeadBlockId",
-            "rid": "ri.ChainVerification.headBlockId",
+            "displayName": "IsChainValid",
+            "rid": "ri.ChainVerification.isChainValid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "headHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HeadHash",
-            "rid": "ri.ChainVerification.headHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChainVerification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChainVerification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ChainVerification.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1355,6 +1455,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verifiedBlockCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VerifiedBlockCount",
+            "rid": "ri.ChainVerification.verifiedBlockCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ChainVerification",
@@ -1366,7 +1478,7 @@
     "FlowThresholdCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KinokoGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,11 +1487,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "ponfBlock",
-          "cardinality": "ONE",
-          "displayName": "PoNF Block",
-          "foreignKeyPropertyApiName": "blockId",
-          "linkTypeRid": "ri.PonfBlock.block-to-threshold-checks.FlowThresholdCheck",
+          "apiName": "formedBlocks",
+          "cardinality": "MANY",
+          "displayName": "formedBlocks",
+          "linkTypeRid": "ri.FlowThresholdCheck.check-triggered-block.PonfBlock",
           "objectTypeApiName": "PonfBlock",
           "status": "ACTIVE"
         }
@@ -1388,7 +1499,7 @@
         "aliases": [],
         "apiName": "FlowThresholdCheck",
         "datasources": [],
-        "description": "Deterministic PoNF pending-flow threshold check evaluating whether pending NutrientFlow contributions meet or exceed threshold.",
+        "description": "An evaluation of whether accumulated unsealed flows meet the block threshold.",
         "displayName": "Flow Threshold Check",
         "icon": {
           "color": "#2D72D2",
@@ -1398,12 +1509,24 @@
         "pluralDisplayName": "",
         "primaryKey": "checkId",
         "properties": {
-          "blockId": {
+          "accumulatedQuantity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AccumulatedQuantity",
+            "rid": "ri.FlowThresholdCheck.accumulatedQuantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockId",
-            "rid": "ri.FlowThresholdCheck.blockId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlowThresholdCheck.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1482,48 +1605,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pendingCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PendingCount",
-            "rid": "ri.FlowThresholdCheck.pendingCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pendingTotal": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PendingTotal",
-            "rid": "ri.FlowThresholdCheck.pendingTotal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reached": {
+          "isThresholdMet": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Reached",
-            "rid": "ri.FlowThresholdCheck.reached",
+            "displayName": "IsThresholdMet",
+            "rid": "ri.FlowThresholdCheck.isThresholdMet",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "threshold": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlowThresholdCheck.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlowThresholdCheck.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thresholdValue": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Threshold",
-            "rid": "ri.FlowThresholdCheck.threshold",
+            "displayName": "ThresholdValue",
+            "rid": "ri.FlowThresholdCheck.thresholdValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FlowThresholdCheck.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1552,7 +1687,7 @@
     "KinokoCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KinokoGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1561,19 +1696,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "chainVerification",
-          "cardinality": "ONE",
-          "displayName": "Chain Verification",
-          "foreignKeyPropertyApiName": "verificationId",
-          "linkTypeRid": "ri.ChainVerification.verification-to-charter-gates.KinokoCharterGate",
-          "objectTypeApiName": "ChainVerification",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gateReceipts",
+          "apiName": "issuedReceipts",
           "cardinality": "MANY",
-          "displayName": "Gate Receipt",
-          "linkTypeRid": "ri.KinokoCharterGate.charter-gate-to-gate-receipts.KinokoGateReceipt",
+          "displayName": "issuedReceipts",
+          "linkTypeRid": "ri.KinokoCharterGate.gate-issued-receipt.KinokoGateReceipt",
           "objectTypeApiName": "KinokoGateReceipt",
           "status": "ACTIVE"
         }
@@ -1582,7 +1708,7 @@
         "aliases": [],
         "apiName": "KinokoCharterGate",
         "datasources": [],
-        "description": "Fail-closed Kinoko charter gate (KN1-KN7) enforcing flow validation, causal PoNF block hash-chain ordering, integer/bounded invariants, deterministic domain parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and control-plane hygiene.",
+        "description": "A governance gate that validates whether an operation conforms to the Kinoko charter rules.",
         "displayName": "Kinoko Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1592,12 +1718,36 @@
         "pluralDisplayName": "",
         "primaryKey": "gateId",
         "properties": {
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.KinokoCharterGate.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KinokoCharterGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CharterVersion",
+            "rid": "ri.KinokoCharterGate.charterVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KinokoCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1640,42 +1790,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KinokoCharterGate.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "failureReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FailureReason",
-            "rid": "ri.KinokoCharterGate.failureReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KinokoCharterGate.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "gateId": {
             "dataType": {
               "type": "string"
@@ -1688,12 +1802,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateTitle": {
+          "gateVerdict": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateTitle",
-            "rid": "ri.KinokoCharterGate.gateTitle",
+            "displayName": "GateVerdict",
+            "rid": "ri.KinokoCharterGate.gateVerdict",
             "status": {
               "type": "active"
             },
@@ -1712,12 +1826,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invariantSummary": {
+          "isLocalOnly": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLocalOnly",
+            "rid": "ri.KinokoCharterGate.isLocalOnly",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvariantSummary",
-            "rid": "ri.KinokoCharterGate.invariantSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KinokoCharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KinokoCharterGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KinokoCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1735,42 +1885,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KinokoCharterGate.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verificationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationId",
-            "rid": "ri.KinokoCharterGate.verificationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KinokoCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "gateId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KinokoGateReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KinokoGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1779,11 +1905,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "charterGate",
+          "apiName": "sourceGate",
           "cardinality": "ONE",
-          "displayName": "Charter Gate",
+          "displayName": "sourceGate",
           "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.KinokoCharterGate.charter-gate-to-gate-receipts.KinokoGateReceipt",
+          "linkTypeRid": "ri.KinokoCharterGate.gate-issued-receipt.KinokoGateReceipt",
           "objectTypeApiName": "KinokoCharterGate",
           "status": "ACTIVE"
         }
@@ -1792,7 +1918,7 @@
         "aliases": [],
         "apiName": "KinokoGateReceipt",
         "datasources": [],
-        "description": "Verifiable admission and execution receipt for a Kinoko charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+        "description": "A receipt documenting the outcome of a charter gate evaluation for an operation.",
         "displayName": "Kinoko Gate Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -1802,24 +1928,24 @@
         "pluralDisplayName": "",
         "primaryKey": "receiptId",
         "properties": {
-          "actor": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Actor",
-            "rid": "ri.KinokoGateReceipt.actor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KinokoGateReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunDigest": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DryRunDigest",
-            "rid": "ri.KinokoGateReceipt.dryRunDigest",
+            "displayName": "CreatedAt",
+            "rid": "ri.KinokoGateReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1850,30 +1976,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KinokoGateReceipt.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KinokoGateReceipt.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "gateId": {
             "dataType": {
               "type": "string"
@@ -1898,6 +2000,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isAcknowledged": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAcknowledged",
+            "rid": "ri.KinokoGateReceipt.isAcknowledged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KinokoGateReceipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationLabel",
+            "rid": "ri.KinokoGateReceipt.operationLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "receiptId": {
             "dataType": {
               "type": "string"
@@ -1910,24 +2048,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "receiptIssuedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.KinokoGateReceipt.recordedAt",
+            "displayName": "ReceiptIssuedAt",
+            "rid": "ri.KinokoGateReceipt.receiptIssuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.KinokoGateReceipt.targetId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KinokoGateReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KinokoGateReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1945,30 +2095,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KinokoGateReceipt.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KinokoGateReceipt",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "NutrientFlow": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KinokoGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1977,12 +2115,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "ponfBlock",
-          "cardinality": "ONE",
-          "displayName": "PoNF Block",
-          "foreignKeyPropertyApiName": "blockId",
-          "linkTypeRid": "ri.PonfBlock.block-to-flows.NutrientFlow",
+          "apiName": "sealedBlocks",
+          "cardinality": "MANY",
+          "displayName": "sealedBlocks",
+          "linkTypeRid": "ri.NutrientFlow.flow-sealed-into-block.PonfBlock",
           "objectTypeApiName": "PonfBlock",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kinoko-nutrient-flow-to-repository-anchor.NutrientFlow",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kinoko-nutrient-flow-to-canonical-parent.NutrientFlow",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1990,7 +2145,7 @@
         "aliases": [],
         "apiName": "NutrientFlow",
         "datasources": [],
-        "description": "PoNF nutrient-flow contribution (cloud.itonami.apps.kinoko.flow) transitioning from pending to sealed once included in a PonfBlock.",
+        "description": "A single nutrient contribution record that accumulates toward a block threshold.",
         "displayName": "Nutrient Flow",
         "icon": {
           "color": "#2D72D2",
@@ -2000,36 +2155,12 @@
         "pluralDisplayName": "",
         "primaryKey": "flowId",
         "properties": {
-          "amount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Amount",
-            "rid": "ri.NutrientFlow.amount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "blockId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockId",
-            "rid": "ri.NutrientFlow.blockId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contributor": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Contributor",
-            "rid": "ri.NutrientFlow.contributor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NutrientFlow.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2084,42 +2215,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flowRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlowRkey",
-            "rid": "ri.NutrientFlow.flowRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flowStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlowStatus",
-            "rid": "ri.NutrientFlow.flowStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flowUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlowUri",
-            "rid": "ri.NutrientFlow.flowUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2132,12 +2227,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "localOnlyStorageKey": {
+          "isSealed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSealed",
+            "rid": "ri.NutrientFlow.isSealed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nutrientType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LocalOnlyStorageKey",
-            "rid": "ri.NutrientFlow.localOnlyStorageKey",
+            "displayName": "NutrientType",
+            "rid": "ri.NutrientFlow.nutrientType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NutrientFlow.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.NutrientFlow.quantity",
             "status": {
               "type": "active"
             },
@@ -2150,6 +2281,42 @@
             },
             "displayName": "RecordedAt",
             "rid": "ri.NutrientFlow.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NutrientFlow.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceLabel",
+            "rid": "ri.NutrientFlow.sourceLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.NutrientFlow.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2178,7 +2345,7 @@
     "PonfBlock": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KinokoGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2187,26 +2354,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "flows",
-          "cardinality": "MANY",
-          "displayName": "Nutrient Flow",
-          "linkTypeRid": "ri.PonfBlock.block-to-flows.NutrientFlow",
+          "apiName": "sourceFlows",
+          "cardinality": "ONE",
+          "displayName": "sourceFlows",
+          "foreignKeyPropertyApiName": "flowId",
+          "linkTypeRid": "ri.NutrientFlow.flow-sealed-into-block.PonfBlock",
           "objectTypeApiName": "NutrientFlow",
           "status": "ACTIVE"
         },
         {
-          "apiName": "thresholdChecks",
-          "cardinality": "MANY",
-          "displayName": "Flow Threshold Check",
-          "linkTypeRid": "ri.PonfBlock.block-to-threshold-checks.FlowThresholdCheck",
+          "apiName": "triggeringCheck",
+          "cardinality": "ONE",
+          "displayName": "triggeringCheck",
+          "foreignKeyPropertyApiName": "checkId",
+          "linkTypeRid": "ri.FlowThresholdCheck.check-triggered-block.PonfBlock",
           "objectTypeApiName": "FlowThresholdCheck",
           "status": "ACTIVE"
         },
         {
-          "apiName": "chainVerifications",
-          "cardinality": "MANY",
-          "displayName": "Chain Verification",
-          "linkTypeRid": "ri.PonfBlock.head-block-to-verifications.ChainVerification",
+          "apiName": "verifyingRun",
+          "cardinality": "ONE",
+          "displayName": "verifyingRun",
+          "foreignKeyPropertyApiName": "verificationId",
+          "linkTypeRid": "ri.ChainVerification.verification-covers-block.PonfBlock",
           "objectTypeApiName": "ChainVerification",
           "status": "ACTIVE"
         }
@@ -2215,7 +2385,7 @@
         "aliases": [],
         "apiName": "PonfBlock",
         "datasources": [],
-        "description": "Fruiting-body PoNF block (cloud.itonami.apps.kinoko.block) sealing all pending flows into a local SHA-256 hash chain.",
+        "description": "A sealed block of nutrient flows forming one link in the local hash chain.",
         "displayName": "PoNF Block",
         "icon": {
           "color": "#2D72D2",
@@ -2225,6 +2395,18 @@
         "pluralDisplayName": "",
         "primaryKey": "blockId",
         "properties": {
+          "blockHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockHash",
+            "rid": "ri.PonfBlock.blockHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "blockId": {
             "dataType": {
               "type": "string"
@@ -2237,24 +2419,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blockRkey": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockRkey",
-            "rid": "ri.PonfBlock.blockRkey",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PonfBlock.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blockUri": {
+          "checkId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockUri",
-            "rid": "ri.PonfBlock.blockUri",
+            "displayName": "CheckId",
+            "rid": "ri.PonfBlock.checkId",
             "status": {
               "type": "active"
             },
@@ -2297,36 +2479,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flowCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FlowCount",
-            "rid": "ri.PonfBlock.flowCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flowIdsJson": {
+          "flowId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FlowIdsJson",
-            "rid": "ri.PonfBlock.flowIdsJson",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "formedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FormedAt",
-            "rid": "ri.PonfBlock.formedAt",
+            "displayName": "FlowId",
+            "rid": "ri.PonfBlock.flowId",
             "status": {
               "type": "active"
             },
@@ -2345,18 +2503,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Hash",
-            "rid": "ri.PonfBlock.hash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "height": {
             "dataType": {
               "type": "integer"
@@ -2369,12 +2515,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "prevHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PrevHash",
-            "rid": "ri.PonfBlock.prevHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PonfBlock.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "previousHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PreviousHash",
+            "rid": "ri.PonfBlock.previousHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PonfBlock.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SealedAt",
+            "rid": "ri.PonfBlock.sealedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealedFlowCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SealedFlowCount",
+            "rid": "ri.PonfBlock.sealedFlowCount",
             "status": {
               "type": "active"
             },
@@ -2393,12 +2587,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "total": {
+          "updatedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "Total",
-            "rid": "ri.PonfBlock.total",
+            "displayName": "UpdatedAt",
+            "rid": "ri.PonfBlock.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2416,6 +2610,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationId",
+            "rid": "ri.PonfBlock.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PonfBlock",
@@ -2423,54 +2629,176 @@
         "titleProperty": "blockId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kinokoNutrientFlowGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kinokoNutrientFlowGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kinoko-nutrient-flow-to-repository-anchor.NutrientFlow",
+          "objectTypeApiName": "NutrientFlow",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kinokoNutrientFlowDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kinokoNutrientFlowDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kinoko-nutrient-flow-to-canonical-parent.NutrientFlow",
+          "objectTypeApiName": "NutrientFlow",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "cloudItonamiKinoko",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-kinoko (Kinoko PoNF): NutrientFlow -> FlowThresholdCheck -> PonfBlock -> ChainVerification, KN1-KN7 charter gates, and gate receipts under ADR-2608130100 and ADR-0093.",
-    "displayName": "Kinoko PoNF Consensus Ontology",
-    "rid": "ri.ontology.main.ontology.cloud-itonami-kinoko-v1"
+    "apiName": "cloudItonamiAppItonamiKinoko",
+    "description": "A local-first ontology for tracking nutrient flow contributions, sealing them into PoNF blocks, and maintaining a locally verifiable hash chain.",
+    "displayName": "Kinoko Nutrient Flow Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kinoko-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,1 +1,1 @@
-export { KinokoGovernedArtifact } from './interfaces/KinokoGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

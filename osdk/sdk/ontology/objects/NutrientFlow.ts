@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PonfBlock } from './PonfBlock.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,44 +19,35 @@ import type {
 
 export namespace NutrientFlow {
   export type PropertyKeys =
-    | 'amount'
-    | 'blockId'
-    | 'contributor'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'flowId'
-    | 'flowRkey'
-    | 'flowStatus'
-    | 'flowUri'
     | 'governanceStatus'
-    | 'localOnlyStorageKey'
+    | 'isSealed'
+    | 'nutrientType'
+    | 'ontologyVerificationState'
+    | 'quantity'
     | 'recordedAt'
+    | 'repositoryAnchorId'
+    | 'sourceLabel'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ponfBlock: $SingleLinkAccessor<PonfBlock>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sealedBlocks: PonfBlock.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockId'
-     */
-    readonly blockId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Contributor'
-     */
-    readonly contributor: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,39 +75,57 @@ export namespace NutrientFlow {
     /**
      *   property status: active
      *
-     *   display name: 'FlowRkey'
-     */
-    readonly flowRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlowStatus'
-     */
-    readonly flowStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlowUri'
-     */
-    readonly flowUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocalOnlyStorageKey'
+     *   display name: 'IsSealed'
      */
-    readonly localOnlyStorageKey: $PropType['string'] | undefined;
+    readonly isSealed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'NutrientType'
+     */
+    readonly nutrientType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Quantity'
+     */
+    readonly quantity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RecordedAt'
      */
     readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceLabel'
+     */
+    readonly sourceLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -151,7 +162,7 @@ export interface NutrientFlow extends $ObjectTypeDefinition {
     strictProps: NutrientFlow.StrictProps;
     requiredProps: 'flowId';
     apiName: 'NutrientFlow';
-    description: 'PoNF nutrient-flow contribution (cloud.itonami.apps.kinoko.flow) transitioning from pending to sealed once included in a PonfBlock.';
+    description: 'A single nutrient contribution record that accumulates toward a block threshold.';
     displayName: 'Nutrient Flow';
     icon: {
       type: 'blueprint';
@@ -160,13 +171,15 @@ export interface NutrientFlow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KinokoGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ponfBlock: $ObjectMetadata.Link<PonfBlock, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sealedBlocks: $ObjectMetadata.Link<PonfBlock, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'flowId';
@@ -175,21 +188,9 @@ export interface NutrientFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockId'
-       */
-      blockId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Contributor'
-       */
-      contributor: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +218,57 @@ export interface NutrientFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowRkey'
-       */
-      flowRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlowStatus'
-       */
-      flowStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlowUri'
-       */
-      flowUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocalOnlyStorageKey'
+       *   display name: 'IsSealed'
        */
-      localOnlyStorageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'NutrientType'
+       */
+      nutrientType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Quantity'
+       */
+      quantity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RecordedAt'
        */
       recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceLabel'
+       */
+      sourceLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

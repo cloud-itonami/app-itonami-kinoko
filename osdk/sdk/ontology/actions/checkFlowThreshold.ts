@@ -1,0 +1,202 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace checkFlowThreshold {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    accumulatedQuantity: {
+      displayName: 'AccumulatedQuantity';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checkedAt: {
+      displayName: 'CheckedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    checkId: {
+      displayName: 'CheckId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isThresholdMet: {
+      displayName: 'IsThresholdMet';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    thresholdValue: {
+      displayName: 'ThresholdValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Evaluates whether accumulated unsealed flows meet the block formation threshold.
+   */
+  export interface Params {
+    readonly accumulatedQuantity: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly checkId: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isThresholdMet: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly thresholdValue: ActionParam.PrimitiveType<'double'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Evaluates whether accumulated unsealed flows meet the block formation threshold.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: checkFlowThreshold.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<checkFlowThreshold.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Evaluates whether accumulated unsealed flows meet the block formation threshold.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} accumulatedQuantity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [checkedAt]
+ * @param {ActionParam.PrimitiveType<"string">} checkId
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isThresholdMet
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} thresholdValue
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface checkFlowThreshold extends ActionDefinition<checkFlowThreshold.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'checkFlowThreshold';
+    description: 'Evaluates whether accumulated unsealed flows meet the block formation threshold.';
+    displayName: 'Check Flow Threshold';
+    modifiedEntities: {
+      FlowThresholdCheck: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: checkFlowThreshold.ParamsDefinition;
+    rid: 'ri.action.check-flow-threshold';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'check-flow-threshold';
+
+    signatures: checkFlowThreshold.Signatures;
+  };
+  apiName: 'checkFlowThreshold';
+  type: 'action';
+  unsanitizedApiName: 'check-flow-threshold';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const checkFlowThreshold: checkFlowThreshold = {
+  apiName: 'checkFlowThreshold',
+  type: 'action',
+  unsanitizedApiName: 'check-flow-threshold',
+  osdkMetadata: $osdkMetadata,
+};
