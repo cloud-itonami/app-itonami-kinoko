@@ -2,6 +2,8 @@
 
 きのこ — 養分の流れ（flow）の証明（PoNF）の層です。流れの寄与を記録し、しきい値に届いたら子実体（block）として封じ、前の block の hash をつないだ鎖にします。鎖は手元で検証できます。
 
+> **注意:** 抽象モデル用です。食用・採取・同定・衛生や健康の判断には使用できません。
+
 Tauri **3.0.0-alpha.6** の独立 app（`tauri-runtime-wry`、OS の WebView）と、同じファイルの static Web ビルドです。記録はすべてこの端末の中（localStorage、key `itonami.kinoko.v1`）に保存し、外部へは通信しません。外部操作の宣言もありません（`dist/descriptor.json` の `operations: []`）。保存に失敗したときは画面に表示します。
 
 ## できること
