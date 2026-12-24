@@ -10,3 +10,11 @@ the Apache License 2.0 and the Charter Compliance Rider.
 Mission Charter: ADR-2605192100
 Rider ADR: ADR-2605192200 + ADR-2606062100 + ADR-2606082400 (v3.1)
 Migrated from: itonami 2026-05-21 (ALIGN batch)
+
+Third-party files in this repository
+
+- vendor/kotoba-client-consent.css
+- vendor/kotoba-client-runtime.js
+  From https://github.com/kotoba-lang/kotoba/tree/91ed14c090c90ceff833a868f1685c8840503f76/lib/kotoba.wasmWebcomponent/src
+  Licence: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Not modified.
+  The build refuses the files if they differ from vendor/PINS.json.
