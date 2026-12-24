@@ -87,6 +87,7 @@ function aboutView() {
   return el("section", { class: "card" },
     el("h3", {}, app.title),
     el("p", {}, app.description),
+    el("p", { class: "disclaimer" }, app.disclaimer),
     el("p", { class: "muted" }, "データはこの端末の中だけに保存されます（localStorage）。外部への通信はしません。"),
     el("p", { class: "muted mono" }, app.did),
     // Two-step reset instead of window.confirm(), which some OS WebViews do not show.

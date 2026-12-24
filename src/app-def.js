@@ -5,6 +5,7 @@ import { recordFlow, checkFlowThreshold, formBlock, getBlock, verifyChain } from
 export const app = {
   title: "Kinoko",
   description: "きのこ — 養分の流れ（flow）の証明（PoNF）の層です。流れの寄与を記録し、しきい値に届いたら子実体（block）として封じ、前の block の hash をつないだ鎖にします。鎖は手元で検証できます。",
+  disclaimer: "抽象モデル用です。食用・採取・同定・衛生や健康の判断には使用できません。",
   did: "did:web:kinoko.itonami.cloud",
   storageKey: "itonami.kinoko.v1",
   collections: [
